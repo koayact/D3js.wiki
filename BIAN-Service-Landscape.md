@@ -1,4 +1,4 @@
-This work provides layered <a href="https://mermaid.ai/open-source/syntax/architecture.html">Mermaid - Architecture <i>(beta)</i></a> diagrams-as-code of the <a href="https://bian.org/deliverables/service-landscape/">BIAN Service Landscape</a>.  This is a reference structure that categorizes and organizes BIAN Service Domains.
+This work provides layered <a href="https://mermaid.ai/open-source/syntax/architecture.html">Mermaid - Architecture <i>(beta)</i></a> diagrams-as-code of the <a href="https://bian.org/deliverables/service-landscape/">Banking Industry Architecture Network (BIAN) Service Landscape</a>.  This is a reference structure that categorizes and organizes BIAN Service Domains.
 
 # Level 0
 ```mermaid
