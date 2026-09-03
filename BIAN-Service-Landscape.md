@@ -78,3 +78,135 @@ architecture-beta
     align column infoTechMgt nonInfoTechAndNonHREnterpriseServices buildingsEquipmentAndFacilities businessCommandAndControl
     align column finance hrMgt knowledgeAndIP corporateRelations businessDirection documentMgtArchive
 ```
+## Product Specific Fulfillment
+A sub category of [Operations and Execution](#Operations-and-Execution) Business Area that includes all fulfillment and operational tasks associated with the bank's products and services. Product Specific Fulfillment covers the product specific activities associated with the main groups of banking products. 
+## Cross Product Operations
+A sub category of [Operations and Execution](#Operations-and-Execution) Business Area that brings together capabilities that tend to be shared across multiple products, often as a centralized operational capability. 
+
+# Business Scenarios: Customer Onboarding and Verification
+Refer to the [United Nations Security Council](https://scsanctions.un.org/consolidated/) to maintain or restore security and peace; and [Financial Action Task Force (FATF)](http://www.fatf-gafi.org/) to combat the financing of terrorism.
+
+## Initiate Corporate Customer Onboarding for New Customer
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Session Dialogue
+    participant Party Lifecycle Mgt.
+    participant Customer Credit Rating
+    participant Legal Compliance
+    participant Document Services
+    participant Party Reference Data Directory
+    participant Legal Entity Directory
+    Session Dialogue->>Party Lifecycle Mgt.: Record Request to Register Party
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Analyse and Complete Onboarding Request
+    Party Lifecycle Mgt.->>Document Services: Verify Validity of Submitted Documents
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Retrieve Corporate Customer Reference Data
+    Party Lifecycle Mgt.->>Legal Entity Directory: Retrieve Corporate Customer Legal Structure
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Check Related Parties
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Customer Due Diligence Assessment
+    Party Lifecycle Mgt.->>Customer Credit Rating.: Conduct Credit Process of Corporate Customer Onboarding
+    Party Lifecycle Mgt.->>Legal Compliance: Conduct Legal Process of Corporate Customer Onboarding
+```
+
+## Perform Customer Due Diligence Assessment
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Party Lifecycle Mgt.
+    participant Guideline Compliance
+    participant Party Reference Data Directory
+    participant Legal Entity Directory
+    participant Regulatory Compliance
+ 
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Retrieve Reference Data
+    Party Lifecycle Mgt.->>Legal Entity Directory: Retrieve Legal Entity Structure
+    Note right of Party Lifecycle Mgt.: If New Party
+    alt New Party 
+      Party Lifecycle Mgt.->>Party Reference Data Directory: Record Mandatory Data
+      create actor party as Party
+      Party Reference Data Directory->>party: New
+      Party Lifecycle Mgt.->>Legal Entity Directory: Record Mandatory Legal Entity Data
+      create actor legalEntity as Legal Entity
+      Legal Entity Directory->>legalEntity: New
+    end
+    Party Lifecycle Mgt.->>Regulatory Compliance: Perform Regulatory KYC Analysis
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform 4-Eye Check
+    Party Lifecycle Mgt.->>Guideline Compliance: Evaluate Customer Due Diligence Assessment
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Sign-off on Customer Due Diligence Assessment
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Update Regulatory KYC Data
+    Party Reference Data Directory->>party: Update
+    Party Lifecycle Mgt.->>Legal Entity Directory: Update Legal Entity Structure
+    Legal Entity Directory->>legalEntity: Update
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Other Regulatory Assessment
+```
+## Perform Other Regulatory Assessment
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Party Lifecycle Mgt.
+    participant Party Reference Data Directory
+    participant Regulatory Compliance
+    participant Correspondence
+    participant Regulatory Reporting
+    link Regulatory Compliance: MiFID @ https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014L0065-20220228
+    link Regulatory Compliance: EMIR @ https://finance.ec.europa.eu/financial-markets/financial-markets-policy/post-trade-services/derivatives-emir_en
+    link Regulatory Compliance: FATCA @ https://www.irs.gov/businesses/corporations/foreign-account-tax-compliance-act-fatca
+    link Regulatory Compliance: CRS @ https://www.oecd.org/en/publications/consolidated-text-of-the-common-reporting-standard-2025_055664b1-en.html
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Determine other applicable Regulatory Assessments
+    Note over Party Lifecycle Mgt.,Regulatory Compliance: MiFID
+    Party Lifecycle Mgt.->>Regulatory Compliance: Conduct Market In Financial Instruments Directive  Classification
+    alt Individuals or small entities lacking advanced financial market experience or specialized expertise
+        Regulatory Compliance->>Party Lifecycle Mgt.: Retail Clients
+    else Professional clients are those who possess the experience, knowledge, and expertise to make their own investment decisions and properly assess the risks involved
+        Regulatory Compliance->>Party Lifecycle Mgt.: Professional Clients
+    else Most sophisticated tier of market participants, including investment firms, credit institutions, insurance companies, and central banks when executing wholesale transactions or dealing on own account
+        Regulatory Compliance->>Party Lifecycle Mgt.: Eligible Counterparties (ECPs)
+    end
+    Party Lifecycle Mgt.->>Correspondence: Obtain Information on Customer Knowledge
+    Note over Party Lifecycle Mgt.,Regulatory Compliance: EMIR
+    Party Lifecycle Mgt.->>Regulatory Compliance: Conduct European Market Infrastructure Regulation  Classification
+    alt Financial Counterparties include entities such as investment firms, credit institutions (banks), insurance companies, alternative investment funds, and pension schemes
+        Regulatory Compliance->>Party Lifecycle Mgt.: Financial Counterparties (FCs)
+    else Non-Financial Counterparties are corporate firms and commercial undertakings that perform economic activities but are not financial institutions
+        Regulatory Compliance->>Party Lifecycle Mgt.: Non-Financial Counterparties (NFCs)
+    end
+    Note over Party Lifecycle Mgt.,Regulatory Compliance: FATCA
+    Party Lifecycle Mgt.->>Regulatory Compliance: Conduct Foreign Account Tax Compliance Act Classification
+    alt Financial Institution (FI)
+        Regulatory Compliance->>Party Lifecycle Mgt.: Financial Institution (FI)
+    else Non-Financial Foreign Entity (NFFE)
+        Regulatory Compliance->>Party Lifecycle Mgt.: Non-Financial Foreign Entity (NFFE)
+    end
+    Note over Party Lifecycle Mgt.,Regulatory Compliance: CRS
+    Party Lifecycle Mgt.->>Regulatory Reporting: Get Common Reporting Standard Classification
+    alt An entity is classified as a Reporting Financial Institution if it falls into one of four primary categories defined by the OECD: Depository Institution, Custodial Institution, Investment Entity, Specified Insurance Company
+        Regulatory Compliance->>Party Lifecycle Mgt.: Financial Institutions (FIs)
+    else NFEs are further subdivided for due diligence: Active NFE, Passive NFE
+        Regulatory Compliance->>Party Lifecycle Mgt.: Non-Financial Entities (NFEs)
+    end
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform 4-Eye Check
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Update Corporate Customer Details
+```
+
+## Perform Regulatory KYC Analysis
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Party Lifecycle Mgt.
+    participant Regulatory Compliance
+    participant Legal Entity Directory
+    participant Information Provider Operation
+    participant Correspondence
+    participant Customer Credit Rating
+    participant Customer Behaviour Insights
+    Party Lifecycle Mgt.->>Regulatory Compliance: Perform Regulatory KYC Analysis
+    Regulatory Compliance->>Regulatory Compliance: Establish Customer Due Diligence Profile
+    Regulatory Compliance->>Legal Entity Directory: Get data for PEP, Sanction, and Adverse Information Checks
+    Regulatory Compliance->>Correspondence: Obtain Missing Information
+    Regulatory Compliance->>Regulatory Compliance: Determine Customer Credit Rating
+    Regulatory Compliance->>Customer Credit Rating: Get Customer Credit Rating
+    Regulatory Compliance->>Regulatory Compliance: Determine Political Exposure
+    Regulatory Compliance->>Legal Entity Directory: Get Details Of Related Customers
+    Regulatory Compliance->>Customer Behaviour Insights: Get Customer Behavioural Insights
+    Regulatory Compliance->>Regulatory Compliance: Perform KYC Evaluation and Sign-off
+```
