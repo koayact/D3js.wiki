@@ -30,18 +30,30 @@ architecture-beta
     group riskAndCompliance(internet)[Risk and Compliance]
     group businessSupport(internet)[Business Support]
 
-    service party(internet)[Party] in referenceData
+    group party(internet)[Party] in referenceData
+    service legalEntityDirectory(database)[Legal Entity Directory] in party
     service externalAgency(internet)[External Agency] in referenceData
-    service marketData(internet)[Market Data] in referenceData
+    group marketData(internet)[Market Data] in referenceData
+    service infoProviderOperation(server)[Information Provider Operation] in marketData
+    service locationDataMgt(server)[Location Data Mgt.] in marketData
+    align column infoProviderOperation locationDataMgt
     service productMgt(internet)[Product Mgt.] in referenceData
-    align column party externalAgency marketData productMgt
+    %%align column party externalAgency marketData productMgt
     service channelSpecific(internet)[Channel Specific] in salesAndService
-    service crossChannel(internet)[Cross Channel] in salesAndService
+    group crossChannel(internet)[Cross Channel] in salesAndService
+    service sessionDialogue(server)[Session Dialogue] in crossChannel
     service marketing(internet)[Marketing] in salesAndService
-    service sales(internet)[Sales] in salesAndService
-    service customerMgt(internet)[Customer Mgt.] in salesAndService
-    align column channelSpecific crossChannel
-    align column marketing sales customerMgt
+    group sales(internet)[Sales] in salesAndService
+    service partyLifecycleMgt(server)[Party Lifecycle Mgt.] in sales
+    service customerOffer(server)[Customer Offer] in sales
+    align column partyLifecycleMgt customerOffer
+    group customerMgt(internet)[Customer Mgt.] in salesAndService
+    service customerCreditRating(server)[Customer Credit Rating] in customerMgt
+    service partyReferenceDataDirectory(database)[Party Reference Data Directory] in customerMgt
+    service customerBehaviourInsights(database)[Customer Behaviour Insights] in customerMgt
+    align column customerCreditRating partyReferenceDataDirectory customerBehaviourInsights
+    %%align column channelSpecific crossChannel
+    %%align column marketing sales customerMgt
     group productSpecificFulfillment(internet)[Product Specific Fulfillment] in operationsAndExecution
     service depositsAndLoans(internet)[Deposits and Loans] in productSpecificFulfillment
     service cards(internet)[Cards] in productSpecificFulfillment
@@ -63,10 +75,15 @@ architecture-beta
     service bankPortfolioAndTreasury(internet)[Bank Portfolio and Treasury] in riskAndCompliance
     service models(internet)[Models] in riskAndCompliance
     service businessAnalysis(internet)[Business Analysis] in riskAndCompliance
-    service regulationsAndCompliance(internet)[Regulations and Compliance] in riskAndCompliance
-    align column bankPortfolioAndTreasury models businessAnalysis regulationsAndCompliance
+    group regulationsAndCompliance(internet)[Regulations and Compliance] in riskAndCompliance
+    service guidelineCompliance(server)[Guideline Compliance] in regulationsAndCompliance
+    service regulatoryCompliance(server)[Regulatory Compliance] in regulationsAndCompliance
+    service regulatoryReporting(server)[Regulatory Reporting] in regulationsAndCompliance
+    align column guidelineCompliance regulatoryCompliance regulatoryReporting
+    %%align column bankPortfolioAndTreasury models businessAnalysis regulationsAndCompliance
     service infoTechMgt(internet)[IT Mgt.] in businessSupport
-    service nonInfoTechAndNonHREnterpriseServices(internet)[Non-IT and Non-HR Enterprise Services] in businessSupport
+    group nonInfoTechAndNonHREnterpriseServices(internet)[Non-IT and Non-HR Enterprise Services] in businessSupport
+    service legalCompliance(server)[Legal Compliance] in nonInfoTechAndNonHREnterpriseServices
     service buildingsEquipmentAndFacilities(internet)[Buildings Equipment and Facilities] in businessSupport
     service businessCommandAndControl(internet)[Business Command and Control] in businessSupport
     service finance(internet)[Finance] in businessSupport
@@ -74,9 +91,12 @@ architecture-beta
     service knowledgeAndIP(internet)[Knowledge and Intellectual Property] in businessSupport
     service corporateRelations(internet)[Corporate Relations] in businessSupport
     service businessDirection(internet)[Business Direction] in businessSupport
-    service documentMgtArchive(internet)[Document Mgt. and Archive] in businessSupport
-    align column infoTechMgt nonInfoTechAndNonHREnterpriseServices buildingsEquipmentAndFacilities businessCommandAndControl
-    align column finance hrMgt knowledgeAndIP corporateRelations businessDirection documentMgtArchive
+    group documentMgtArchive(internet)[Document Mgt. and Archive] in businessSupport
+    service documentServices(server)[Document Services] in documentMgtArchive
+    service correspondence(server)[Correspondence] in documentMgtArchive
+    align column documentServices correspondence
+    %%align column infoTechMgt nonInfoTechAndNonHREnterpriseServices buildingsEquipmentAndFacilities businessCommandAndControl
+    %%align column finance hrMgt knowledgeAndIP corporateRelations businessDirection documentMgtArchive
 ```
 ## Product Specific Fulfillment
 A sub category of [Operations and Execution](#Operations-and-Execution) Business Area that includes all fulfillment and operational tasks associated with the bank's products and services. Product Specific Fulfillment covers the product specific activities associated with the main groups of banking products. 
@@ -104,7 +124,7 @@ sequenceDiagram
     Party Lifecycle Mgt.->>Legal Entity Directory: Retrieve Corporate Customer Legal Structure
     Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Check Related Parties
     Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Customer Due Diligence Assessment
-    Party Lifecycle Mgt.->>Customer Credit Rating.: Conduct Credit Process of Corporate Customer Onboarding
+    Party Lifecycle Mgt.->>Customer Credit Rating: Conduct Credit Process of Corporate Customer Onboarding
     Party Lifecycle Mgt.->>Legal Compliance: Conduct Legal Process of Corporate Customer Onboarding
 ```
 
@@ -148,10 +168,10 @@ sequenceDiagram
     participant Regulatory Compliance
     participant Correspondence
     participant Regulatory Reporting
-    link Regulatory Compliance: MiFID @ https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014L0065-20220228
-    link Regulatory Compliance: EMIR @ https://finance.ec.europa.eu/financial-markets/financial-markets-policy/post-trade-services/derivatives-emir_en
-    link Regulatory Compliance: FATCA @ https://www.irs.gov/businesses/corporations/foreign-account-tax-compliance-act-fatca
-    link Regulatory Compliance: CRS @ https://www.oecd.org/en/publications/consolidated-text-of-the-common-reporting-standard-2025_055664b1-en.html
+%%    link Regulatory Compliance: MiFID @ https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014L0065-20220228
+%%    link Regulatory Compliance: EMIR @ https://finance.ec.europa.eu/financial-markets/financial-markets-policy/post-trade-services/derivatives-emir_en
+%%    link Regulatory Compliance: FATCA @ https://www.irs.gov/businesses/corporations/foreign-account-tax-compliance-act-fatca
+%%    link Regulatory Compliance: CRS @ https://www.oecd.org/en/publications/consolidated-text-of-the-common-reporting-standard-2025_055664b1-en.html
     Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Determine other applicable Regulatory Assessments
     Note over Party Lifecycle Mgt.,Regulatory Compliance: MiFID
     Party Lifecycle Mgt.->>Regulatory Compliance: Conduct Market In Financial Instruments Directive  Classification
@@ -201,7 +221,7 @@ sequenceDiagram
     participant Customer Behaviour Insights
     Party Lifecycle Mgt.->>Regulatory Compliance: Perform Regulatory KYC Analysis
     Regulatory Compliance->>Regulatory Compliance: Establish Customer Due Diligence Profile
-    Regulatory Compliance->>Legal Entity Directory: Get data for PEP, Sanction, and Adverse Information Checks
+    Regulatory Compliance->>Information Provider Operation: Get data for PEP, Sanction, and Adverse Information Checks
     Regulatory Compliance->>Correspondence: Obtain Missing Information
     Regulatory Compliance->>Regulatory Compliance: Determine Customer Credit Rating
     Regulatory Compliance->>Customer Credit Rating: Get Customer Credit Rating
@@ -209,4 +229,91 @@ sequenceDiagram
     Regulatory Compliance->>Legal Entity Directory: Get Details Of Related Customers
     Regulatory Compliance->>Customer Behaviour Insights: Get Customer Behavioural Insights
     Regulatory Compliance->>Regulatory Compliance: Perform KYC Evaluation and Sign-off
+```
+
+## Verify Retail Banking Customer
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Customer Offer
+    participant Party Lifecycle Mgt.
+    participant Customer Credit Rating
+    participant Location Data Mgt.
+    participant Regulatory Compliance
+    participant Party Reference Data Directory
+    Customer Offer->>Party Lifecycle Mgt.: Verify Retail Customer
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Retrieve Retail Customer Details
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Determine Need For Assessment
+    Note right of Party Lifecycle Mgt.: This could be based on completion date of previous assessment and current date and would probably be <br/> implemented as an internal operation, so no new instance of Party Lifecycle Management would be created.
+    alt If New Customer
+        Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Issue Customer Number
+    end
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Assess Retail Customer
+    Note right of Party Lifecycle Mgt.: Assuming a new instance of Party Lifecycle Management would be created, <br/> the linked Service Operation would be Initiate Party Lifecycle Processing.
+    Party Lifecycle Mgt.->>Location Data Mgt.: Retrieve Location Data for Verification
+    Party Lifecycle Mgt.->>Regulatory Compliance: Perform Regulatory KYC Analysis
+    Note right of Regulatory Compliance: Refer to Perform Regulatory KYC Analysis scenario
+    alt If Required
+        Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Retail Banking Customer Due Diligence Assessment
+       Note right of Party Lifecycle Mgt.: Refer to Perform Customer Due Diligence Assessment scenario
+    end
+    Party Lifecycle Mgt.->>Customer Credit Rating: Retrieve Credit Rating Assessment
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Update Retail Customer Details
+```
+
+## Verify Private Banking Customer
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Customer Offer
+    participant Party Lifecycle Mgt.
+    participant Customer Credit Rating
+    participant Legal Compliance
+    participant Party Reference Data Directory
+    Customer Offer->>Party Lifecycle Mgt.: Verify Private Banking Customer
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Retrieve Private Banking Customer Details
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Determine Need For Assessment
+    Note right of Party Lifecycle Mgt.: This could be based on completion date of previous assessment and current date and would probably be <br/> implemented as an internal operation, so no new instance of Party Lifecycle Management would be created.
+    alt If New Customer
+        Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Issue Customer Number
+    end
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Assess Private Banking Customer
+    Note right of Party Lifecycle Mgt.: Assuming a new instance of Party Lifecycle Management would be created, <br/> the linked Service Operation would be Initiate Party Lifecycle Processing.
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Private Banking Customer Due Diligence Assessment
+    Note right of Party Lifecycle Mgt.: Refer to Perform Customer Due Diligence Assessment scenario
+    Party Lifecycle Mgt.->>Customer Credit Rating: Retrieve Credit Rating Assessment
+    Party Lifecycle Mgt.->>Legal Compliance: Conduct Legal Process of Private Banking Customer Onboarding
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Update Private Banking Customer Details
+```
+
+## Verify Corporate Customer
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Customer Offer
+    participant Party Lifecycle Mgt.
+    participant Customer Credit Rating
+    participant Legal Compliance
+    participant Party Reference Data Directory
+    participant Legal Entity Directory
+    Customer Offer->>Party Lifecycle Mgt.: Verify Corporate Customer
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Retrieve Corporate Customer Details
+    alt If Legal Entity
+        Party Lifecycle Mgt.->>Legal Entity Directory: Retrieve Corporate Customer Details
+    end
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Determine Need For Assessment
+    Note right of Party Lifecycle Mgt.: This could be based on completion date of previous assessment and current date and would probably be <br/> implemented as an internal operation, so no new instance of Party Lifecycle Management would be created.
+    alt If New Customer
+        Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Issue Customer Number
+    end
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Assess Corporate Customer
+    Note right of Party Lifecycle Mgt.: Assuming a new instance of Party Lifecycle Management would be created, <br/> the linked Service Operation would be Initiate Party Lifecycle Processing.
+    Party Lifecycle Mgt.->>Party Lifecycle Mgt.: Perform Corporate Customer Due Diligence Assessment
+    Note right of Party Lifecycle Mgt.: Refer to Perform Customer Due Diligence Assessment scenario
+    Party Lifecycle Mgt.->>Customer Credit Rating: Conduct Credit Process of Corporate Customer Onboarding
+    Party Lifecycle Mgt.->>Legal Compliance: Conduct Legal Process of Corporate Customer Onboarding
+    Party Lifecycle Mgt.->>Party Reference Data Directory: Update Corporate Customer Details
+    alt If Legal Entity
+        Party Lifecycle Mgt.->>Legal Entity Directory: Update Corporate Customer Details
+    end
 ```
