@@ -35,7 +35,7 @@ architecture-beta
     service externalAgency(internet)[External Agency] in referenceData
     group marketData(internet)[Market Data] in referenceData
     service infoProviderOperation(server)[Information Provider Operation] in marketData
-    service locationDataMgt(server)[Location Data Mgt.] in marketData
+    service locationDataMgt(database)[Location Data Mgt.] in marketData
     align column infoProviderOperation locationDataMgt
     service productMgt(internet)[Product Mgt.] in referenceData
     %%align column party externalAgency marketData productMgt
@@ -46,12 +46,18 @@ architecture-beta
     group sales(internet)[Sales] in salesAndService
     service partyLifecycleMgt(server)[Party Lifecycle Mgt.] in sales
     service customerOffer(server)[Customer Offer] in sales
-    align column partyLifecycleMgt customerOffer
+    service productMatching(server)[Product Matching] in sales
+    service leadAndOpporunityMgt(server)[Lead and Opportunity Mgt.] in sales
+    align column partyLifecycleMgt customerOffer productMatching leadAndOpporunityMgt
     group customerMgt(internet)[Customer Mgt.] in salesAndService
+    service customerRelationshipMgt(server)[Customer Relationship Mgt.] in customerMgt
     service customerCreditRating(server)[Customer Credit Rating] in customerMgt
     service partyReferenceDataDirectory(database)[Party Reference Data Directory] in customerMgt
     service customerBehaviourInsights(database)[Customer Behaviour Insights] in customerMgt
-    align column customerCreditRating partyReferenceDataDirectory customerBehaviourInsights
+    service customerEventHistory(database)[Customer Event History] in customerMgt
+    service customerProductAndServiceDirectory(database)[Customer Product and Service Directory] in customerMgt
+    service customerProductAndServiceEligibility(server)[Customer Product and Service Eligibility] in customerMgt
+    align column customerRelationshipMgt customerCreditRating partyReferenceDataDirectory customerBehaviourInsights customerEventHistory customerProductAndServiceDirectory customerProductAndServiceEligibility
     %%align column channelSpecific crossChannel
     %%align column marketing sales customerMgt
     group productSpecificFulfillment(internet)[Product Specific Fulfillment] in operationsAndExecution
@@ -93,7 +99,7 @@ architecture-beta
     service businessDirection(internet)[Business Direction] in businessSupport
     group documentMgtArchive(internet)[Document Mgt. and Archive] in businessSupport
     service documentServices(server)[Document Services] in documentMgtArchive
-    service correspondence(server)[Correspondence] in documentMgtArchive
+    service correspondence(database)[Correspondence] in documentMgtArchive
     align column documentServices correspondence
     %%align column infoTechMgt nonInfoTechAndNonHREnterpriseServices buildingsEquipmentAndFacilities businessCommandAndControl
     %%align column finance hrMgt knowledgeAndIP corporateRelations businessDirection documentMgtArchive
@@ -104,6 +110,8 @@ A sub category of [Operations and Execution](#Operations-and-Execution) Business
 A sub category of [Operations and Execution](#Operations-and-Execution) Business Area that brings together capabilities that tend to be shared across multiple products, often as a centralized operational capability. 
 
 # Business Scenarios: Customer Onboarding and Verification
+This section provides [Mermaid - Sequence](https://mermaid.ai/open-source/syntax/sequenceDiagram.html) diagrams-as-code for <i>Customer Onboarding and Verification</i> scenarios.
+
 Refer to the [United Nations Security Council](https://scsanctions.un.org/consolidated/) to maintain or restore security and peace; and [Financial Action Task Force (FATF)](http://www.fatf-gafi.org/) to combat the financing of terrorism.
 
 ## Initiate Corporate Customer Onboarding for New Customer
@@ -229,6 +237,38 @@ sequenceDiagram
     Regulatory Compliance->>Legal Entity Directory: Get Details Of Related Customers
     Regulatory Compliance->>Customer Behaviour Insights: Get Customer Behavioural Insights
     Regulatory Compliance->>Regulatory Compliance: Perform KYC Evaluation and Sign-off
+```
+
+## Perform Private Banking Customer Upgrade
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Session Dialogue
+    participant Customer Relationship Mgt.
+    participant Party Lifecycle Mgt.
+    participant Customer Behaviour Insights
+    participant Customer Event History
+    participant Party Reference Data Directory
+    participant Customer Product and Service Directory
+    participant Customer Product and Service Eligibility
+    participant Information Provider Operation
+    participant Product Matching
+    participant Lead and Opportunity Mgt.
+    Customer Relationship Mgt.->>Customer Relationship Mgt.: Conduct Periodical Customer Analysis
+    Customer Relationship Mgt.->>Party Lifecycle Mgt.: Verify Private Banking Customer
+    Note right of Party Lifecycle Mgt.: Refer to Verify Private Banking Customer scenario
+    Customer Relationship Mgt.->>Customer Behaviour Insights: Retrieve Customer Qualification
+    Customer Behaviour Insights->>Customer Event History: Retrieve Customer History
+    Customer Behaviour Insights->>Party Reference Data Directory: Update Customer Data
+    Customer Behaviour Insights->>Customer Product and Service Directory: Retrieve Details about Current Products of This Customer
+    Customer Behaviour Insights->>Customer Product and Service Eligibility: Update Eligibility for Additional Products
+    Customer Product and Service Eligibility->>Product Matching: Conduct Product Matching
+    Customer Relationship Mgt.->>Party Reference Data Directory: Update KYC Standing
+    Customer Relationship Mgt.->>Session Dialogue: Discuss Financial Profile and Goals with Customer
+    Customer Relationship Mgt.->>Information Provider Operations: Get Applicable Products From Other Banks
+    Customer Relationship Mgt.->>Customer Relationship Mgt.: Prepare Investment Advice
+    Customer Relationship Mgt.->>Product Matching: Determine Next-Best Product To Sell
+    Customer Relationship Mgt.->>Lead and Opportunity Mgt.: Create Opportunity
 ```
 
 ## Verify Retail Banking Customer
