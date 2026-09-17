@@ -13,7 +13,7 @@ Screenshot of [ML-DSA-87_PublicKeyCertificate.crt](https://github.com/koayact/D3
 
 <img alt="ML-DSA-87_PublicKeyCertificate" src="https://github.com/user-attachments/assets/51bb53e8-b3ff-440f-8851-085f3aa3d977" />
 
-While NIST finalized the FIPS 204 (ML-DSA-87) standard and modern Operating Systems including Microsoft Windows 11 (version 24H2 or newer), OpenSSL 3.5 and OpenJDK 24 through <a href="https://openjdk.org/jeps/497">JEP 497</a>) added PCQ capabilities, many client applications including Adobe Acrobat remain a primary bottleneck. As of 16 September 2026, the generated [ML-DSA-87_PublicKeyCertificate.crt](https://github.com/koayact/D3js/blob/main/ML-DSA-87_PublicKeyCertificate.crt) cannot be imported into Adobe Acrobat as a valid certificate for PDF Digital Signatures.  This demonstrates the ecosystem lag.
+While NIST finalized the FIPS 204 (ML-DSA-87) standard and modern Operating Systems including Microsoft Windows 11 (version 24H2 or newer), OpenSSL 3.5 and OpenJDK 24 (through <a href="https://openjdk.org/jeps/497">JEP 497</a>) added PCQ capabilities, many client applications including Adobe Acrobat remain a primary bottleneck. As of 16 September 2026, the generated [ML-DSA-87_PublicKeyCertificate.crt](https://github.com/koayact/D3js/blob/main/ML-DSA-87_PublicKeyCertificate.crt) cannot be imported into Adobe Acrobat as a valid certificate for PDF Digital Signatures.  This demonstrates the ecosystem lag.
 
 <img alt="Adobe Acrobat 26 002 21901 ML-DSA-87 Unsupported Algorithm" src="https://github.com/user-attachments/assets/962d4918-14e4-4179-bf8f-17119fa492a8" />
 
