@@ -27,7 +27,7 @@ Spans a wide range of general business management and support activities that ma
 
 # Business Scenarios: Customer Onboarding and Verification
 
-Refer to the [United Nations Security Council](https://scsanctions.un.org/consolidated/) to maintain or restore security and peace; and [Financial Action Task Force (FATF)](http://www.fatf-gafi.org/) to combat the financing of terrorism.
+Refer to the [United Nations Security Council](https://scsanctions.un.org/consolidated/) to maintain or restore security and peace; and [Financial Action Task Force (FATF)](http://www.fatf-gafi.org/) to combat the financing of terrorism.  And among non-compliance offense categories, Anti-Money Laundering (AML) deficiencies at [Violation Tracker Global](https://violationtrackerglobal.goodjobsfirst.org/summary?all_offense%5B%5D=anti-money-laundering+deficiencies).
 
 ## Level 1
 ```mermaid
